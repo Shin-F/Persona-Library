@@ -9,6 +9,7 @@ import { stAdapter, ctx, registerVariantGenerationHook, registerPersonaUsageTrac
 import { setLibrary, setOverlayFactory, destroyOverlayLibrary } from './modules/library-bridge.js';
 import { mountSettingsPanel, showExtraFeaturesNoticeOnce } from './modules/settings-panel.js';
 import { mountQuickSwitcher, unmountQuickSwitcher } from './modules/quick-switcher.js';
+import { mountIncarnationTab, unmountIncarnationTab } from './modules/incarnation-tab.js';
 
 const HOST_ID = 'persona-library-host';
 const NATIVE_TOGGLE_ID = 'persona-library-native-toggle';
@@ -159,6 +160,7 @@ async function boot() {
     watch();
     mountSettingsPanel();
     mountQuickSwitcher(stAdapter);
+    mountIncarnationTab();
     showExtraFeaturesNoticeOnce();
     if (!unregisterVariantHook) {
         try { unregisterVariantHook = registerVariantGenerationHook(); } catch (e) { console.error('[PersonaLibrary] could not register variant generation hook', e); }
@@ -215,6 +217,7 @@ function teardown() {
     unregisterIncarnationMemory = null;
     try { unregisterImageBindings?.(); } catch { /* ignore */ }
     unregisterImageBindings = null;
+    unmountIncarnationTab();
 }
 
 export async function onDisable() { teardown(); }
