@@ -2927,3 +2927,139 @@ body.pl-active:not(.pl-native-override) #persona-library-native-toggle { display
 .pl-merge-opt { align-items: flex-start; }
 .pl-merge-opt input { margin-top: 3px; }
 .pl-dialog-label { font-weight: 600; margin-top: 4px; }
+
+/* ---------- Incarnations gallery tab (local addition) ---------- */
+
+/* Five tabs can be wider than a narrow drawer; scroll them instead of
+   letting the row push the modal sideways. */
+.pl-detail-tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pl-detail-tabs::-webkit-scrollbar { display: none; }
+.pl-detail-tabs .pl-detail-tab { flex: 0 0 auto; white-space: nowrap; }
+
+.pl-inc-view {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pl-inc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78em;
+  opacity: 0.7;
+}
+
+.pl-inc-toolbar .pl-btn { opacity: 1; font-size: 0.95em; }
+
+.pl-inc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  align-content: start;
+}
+
+.pl-inc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pl-inc-card-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--pl-surface-2);
+  border: 1px solid var(--pl-border);
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.pl-inc-card-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.pl-inc-card-frame .fa-solid {
+  font-size: 2em;
+  opacity: 0.3;
+}
+
+.pl-inc-card:hover .pl-inc-card-frame {
+  transform: translateY(-2px);
+  border-color: var(--pl-border);
+}
+
+.pl-inc-card.active .pl-inc-card-frame {
+  border-color: var(--pl-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pl-accent) 60%, transparent);
+}
+
+.pl-inc-card.active .pl-inc-card-frame::after {
+  content: "ACTIVE";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.62em;
+  letter-spacing: 0.08em;
+  background: var(--pl-accent);
+  color: #000;
+  font-weight: 700;
+}
+
+.pl-inc-card.busy { opacity: 0.5; pointer-events: none; }
+
+.pl-inc-card-name {
+  font-size: 0.82em;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pl-inc-card-tag {
+  align-self: flex-start;
+  max-width: 100%;
+  font-size: 0.7em;
+  opacity: 0.7;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--pl-surface-2);
+  border: 1px solid var(--pl-border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Match the other tab panels on narrow screens: the modal body scrolls as
+   one unit instead of this panel trapping the scroll. */
+@container (max-width: 620px) {
+  .pl-inc-view {
+    overflow-y: visible;
+    flex: 0 0 auto;
+  }
+}
